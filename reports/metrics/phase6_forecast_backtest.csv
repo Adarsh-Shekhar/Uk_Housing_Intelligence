@@ -1,0 +1,17 @@
+region_code,region_name,sarimax_mape_pct,ridge_ar_mape_pct,winning_model,best_mape_pct,best_rmse_gbp,jul2026_real_gbp
+ENG_WAL,England & Wales (All),2.15,1.43,Ridge_AR,1.43,4903.0,293861.0
+SW,South West London (SW),14.19,14.12,Ridge_AR,14.12,99741.0,623189.0
+E,East London (E),9.48,8.77,Ridge_AR,8.77,48493.0,494498.0
+N,North London (N),10.22,10.56,SARIMAX,10.22,68674.0,583163.0
+SE,South East London (SE),4.98,3.04,Ridge_AR,3.04,18304.0,481324.0
+M,Manchester (M),2.66,2.45,Ridge_AR,2.45,7526.0,258395.0
+B,Birmingham (B),2.12,1.97,Ridge_AR,1.97,6278.0,258395.0
+LS,Leeds (LS),2.87,2.49,Ridge_AR,2.49,8720.0,268528.0
+BS,Bristol (BS),2.02,2.59,SARIMAX,2.02,8720.0,339460.0
+L,Liverpool (L),2.93,3.99,SARIMAX,2.93,7995.0,207730.0
+S,Sheffield (S),5.04,6.13,SARIMAX,5.04,12142.0,207730.0
+NE,Newcastle (NE),2.7,2.66,Ridge_AR,2.66,6023.0,200636.0
+NG,Nottingham (NG),3.56,2.8,Ridge_AR,2.8,8646.0,226476.0
+CF,Cardiff (CF),2.8,1.96,Ridge_AR,1.96,5479.0,233062.0
+BN,Brighton (BN),2.3,1.65,Ridge_AR,1.65,8567.0,369860.0
+RG,Reading (RG),5.27,4.67,Ridge_AR,4.67,22879.0,391747.0

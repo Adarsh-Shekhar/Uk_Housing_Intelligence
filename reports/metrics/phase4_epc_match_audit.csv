@@ -1,0 +1,2 @@
+matched_sales,unique_tx_ids,match_rate_pct,tier1a_exact_rows,tier1b_locality_rows,tier2_fallback_rows,valid_ppsqm_rows,median_floor_sqm,median_real_ppsqm_2026
+15199510,15199510,94.2,9576852,4820203,802455,15196466,84.0,3506.0

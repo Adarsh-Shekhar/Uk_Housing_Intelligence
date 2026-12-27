@@ -1,0 +1,6 @@
+cluster_id,investor_persona,districts,med_price_2026,med_ppsqm_2026,med_real_cagr_pct,med_ppsqm_cagr_pct,med_volatility_pct,med_annual_sales,med_epc_abc_pct,med_flip_rate_pct,top_example_districts
+1,Prime Wealth & Luxury Anchors,409,550663.0,5993.0,-1.86,-2.08,6.94,304.0,46.8,0.16,"E14 (London), CR0 (Croydon), SW11 (London), E17 (London)"
+2,Modern Energy-Efficient Commuter Core,632,351324.0,4011.0,-0.98,-1.14,5.63,448.0,55.1,0.28,"BS16 (Bristol), BN3 (Hove), LE12 (Loughborough), LU7 (Leighton Buzzard)"
+3,Volatile & Older-Stock Niche Markets,306,312976.0,3313.0,-0.34,-0.52,11.34,128.0,38.4,0.33,"M15 (Manchester), M6 (Salford), S11 (Sheffield), SA3 (Swansea)"
+4,High-Liquidity Regional Mainstream,543,235533.0,2805.0,0.15,0.01,6.06,466.0,46.8,0.63,"PR4 (Preston), ST5 (Newcastle), LE67 (Coalville), NG5 (Nottingham)"
+5,Affordable High-Growth & Flip Hotspots,232,196666.0,2420.0,2.2,1.83,7.24,310.0,44.3,0.88,"NG17 (Sutton-In-Ashfield), ST6 (Stoke-On-Trent), BL1 (Bolton), WN7 (Leigh)"

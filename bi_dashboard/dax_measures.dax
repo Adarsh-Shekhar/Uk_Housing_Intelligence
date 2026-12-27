@@ -1,0 +1,180 @@
+-- ============================================================================
+-- UK HOUSING INTELLIGENCE (1995-2026) — POWER BI DAX MEASURES LIBRARY
+-- Create a dedicated "_Measures" table (Enter Data) and paste measures below.
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- 0. DISCONNECTED PARAMETER TABLE (Create via Modeling -> New Table)
+-- ----------------------------------------------------------------------------
+-- Price Basis =
+-- DATATABLE(
+--     "Price Basis", STRING,
+--     "Sort Order", INTEGER,
+--     {
+--         {"Real (Oct 2026 £)", 1},
+--         {"Nominal £", 2}
+--     }
+-- )
+
+-- ----------------------------------------------------------------------------
+-- PAGE 1: EXECUTIVE MACRO & 30-YEAR CYCLE (1995-2026 YTD)
+-- ----------------------------------------------------------------------------
+Total Clean Residential Sales =
+SUM('gold_monthly_macro_shocks'[std_res_sales])
+
+Median Real Price (Oct 2026 £) =
+AVERAGE('gold_monthly_macro_shocks'[median_real_2026_gbp])
+
+Median Nominal Price (£) =
+AVERAGE('gold_monthly_macro_shocks'[median_nominal_gbp])
+
+Selected Median Price (£) =
+VAR Basis = SELECTEDVALUE('Price Basis'[Price Basis], "Real (Oct 2026 £)")
+RETURN
+IF(
+    Basis = "Nominal £",
+    [Median Nominal Price (£)],
+    [Median Real Price (Oct 2026 £)]
+)
+
+Median Real £/m² (2009+) =
+AVERAGE('gold_monthly_macro_shocks'[median_real_ppsqm_2026])
+
+Latest BoE Bank Rate % =
+VAR MaxDt = MAX('gold_monthly_macro_shocks'[date_key])
+RETURN
+CALCULATE(
+    AVERAGE('gold_monthly_macro_shocks'[bank_rate]),
+    'gold_monthly_macro_shocks'[date_key] = MaxDt
+) / 100
+
+BoE Bank Rate (3M Lag) % =
+AVERAGE('gold_monthly_macro_shocks'[bank_rate_3m_lag]) / 100
+
+Tax-Rush Month Sales =
+CALCULATE(
+    [Total Clean Residential Sales],
+    'gold_monthly_macro_shocks'[is_tax_rush_window] = TRUE()
+)
+
+Avg UKHPI Mix-Bias Gap % =
+AVERAGE('gold_ukhpi_validation'[mix_bias_gap_pct]) / 100
+
+-- ----------------------------------------------------------------------------
+-- PAGE 2: REGIONAL EXPLORER & FAIR-PRICE BENCHMARKS
+-- ----------------------------------------------------------------------------
+District Yearly Sales =
+SUM('gold_district_yearly_trends'[sales_count])
+
+District Yearly Median Real Price (£) =
+MEDIAN('gold_district_yearly_trends'[median_real_2026_gbp])
+
+District Benchmark Fair Median (£) =
+MEDIAN('gold_district_fair_price_benchmarks'[fair_median_real_2026])
+
+Repeat-Sales Median Real CAGR % =
+MEDIAN('gold_repeat_sales_summary'[median_real_cagr_pct]) / 100
+
+Repeat-Sales Median Hold (Years) =
+MEDIAN('gold_repeat_sales_summary'[median_hold_years])
+
+
+-- ----------------------------------------------------------------------------
+-- PAGE 3: INVESTOR CLUSTERS & HOUSE-FLIP TRACKER
+-- ----------------------------------------------------------------------------
+Active Clustered Districts =
+COUNTROWS('gold_ml_investor_clusters')
+
+Cluster Median Real Price (£) =
+MEDIAN('gold_ml_investor_clusters'[current_median_real_2026])
+
+Cluster Median £/m² =
+MEDIAN('gold_ml_investor_clusters'[current_median_ppsqm_2026])
+
+Cluster Median 6Y Real CAGR % =
+MEDIAN('gold_ml_investor_clusters'[real_cagr_19_25_pct]) / 100
+
+Cluster Median YoY Volatility % =
+MEDIAN('gold_ml_investor_clusters'[real_yoy_volatility_pct]) / 100
+
+Cluster Median Flip Rate % =
+MEDIAN('gold_ml_investor_clusters'[flip_rate_pct]) / 100
+
+Cluster Median EPC A-C Share % =
+MEDIAN('gold_ml_investor_clusters'[pct_epc_abc]) / 100
+
+-- ----------------------------------------------------------------------------
+-- PAGE 4: ML VALUATION ENGINE, SHAP & EPC GREEN PREMIUM (2026 OUT-OF-TIME)
+-- ----------------------------------------------------------------------------
+Scored 2026 Sales =
+COUNTROWS('gold_ml_deal_scanner_2026')
+
+Deal Scanner Median Fair Price (£) =
+MEDIAN('gold_ml_deal_scanner_2026'[predicted_fair_price_2026])
+
+Deal Scanner Median Valuation Gap (£) =
+MEDIAN('gold_ml_deal_scanner_2026'[valuation_gap_gbp])
+
+Deal Scanner Median Valuation Gap % =
+MEDIAN('gold_ml_deal_scanner_2026'[valuation_gap_pct]) / 100
+
+Undervalued & Value Buy Share % =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS('gold_ml_deal_scanner_2026'),
+        'gold_ml_deal_scanner_2026'[deal_tier] IN {"Undervalued (>15% Below Fair)", "Value Buy (5%-15% Below)"}
+    ),
+    COUNTROWS('gold_ml_deal_scanner_2026')
+)
+
+EPC Ceteris Paribus Impact vs Band D % =
+AVERAGE('gold_ml_epc_shap_premium'[ceteris_paribus_vs_D_pct]) / 100
+
+EPC Impact on £300k Home (£) =
+AVERAGE('gold_ml_epc_shap_premium'[est_gbp_impact_on_300k_home])
+
+-- ----------------------------------------------------------------------------
+-- PAGE 5: 12-MONTH RATE FORECASTS & DATA QUALITY AUDIT
+-- ----------------------------------------------------------------------------
+Forecast Predicted Real Price (£) =
+AVERAGE('gold_ml_city_forecasts_12m'[predicted_real_2026_gbp])
+
+Forecast 80% CI Low (£) =
+AVERAGE('gold_ml_city_forecasts_12m'[ci80_low_gbp])
+
+Forecast 80% CI High (£) =
+AVERAGE('gold_ml_city_forecasts_12m'[ci80_high_gbp])
+
+Forecast 95% CI Low (£) =
+AVERAGE('gold_ml_city_forecasts_12m'[ci95_low_gbp])
+
+Forecast 95% CI High (£) =
+AVERAGE('gold_ml_city_forecasts_12m'[ci95_high_gbp])
+
+Jul-2027 Projected Change % =
+CALCULATE(
+    AVERAGE('gold_ml_city_forecasts_12m'[pct_change_vs_jul2026]),
+    'gold_ml_city_forecasts_12m'[year_month] = "2027-07"
+) / 100
+
+Jul-2027 Dovish vs Hawkish Spread % =
+VAR DovishPct =
+    CALCULATE(
+        AVERAGE('gold_ml_city_forecasts_12m'[pct_change_vs_jul2026]),
+        'gold_ml_city_forecasts_12m'[year_month] = "2027-07",
+        'gold_ml_city_forecasts_12m'[scenario] = "Dovish (-50 bps to 3.50%)"
+    )
+VAR HawkishPct =
+    CALCULATE(
+        AVERAGE('gold_ml_city_forecasts_12m'[pct_change_vs_jul2026]),
+        'gold_ml_city_forecasts_12m'[year_month] = "2027-07",
+        'gold_ml_city_forecasts_12m'[scenario] = "Hawkish (+50 bps to 4.50%)"
+    )
+RETURN
+(DovishPct - HawkishPct) / 100
+
+Winning Model Backtest MAPE % =
+AVERAGE('gold_ml_city_forecasts_12m'[backtest_mape_pct]) / 100
+
+Total Quarantined Anomalies =
+SUM('gold_anomaly_summary'[flagged_rows])

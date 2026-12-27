@@ -1,0 +1,26 @@
+fact_table,fk_col,dim_table,pk_col,fact_rows,orphan_rows,status,cardinality,cross_filter_direction,active_status
+gold_monthly_macro_shocks,date_key,dim_date,date_key,379,0,PASS,Many-to-One (*:1),Single,Active
+gold_ukhpi_validation,date_key,dim_date,date_key,379,0,PASS,Many-to-One (*:1),Single,Active
+gold_ml_city_forecasts_12m,date_key,dim_date,date_key,576,0,PASS,Many-to-One (*:1),Single,Active
+gold_ml_deal_scanner_2026,date_key,dim_date,date_key,337037,0,PASS,Many-to-One (*:1),Single,Active
+gold_yearly_macro_trends,sale_year,dim_year,sale_year,32,0,PASS,Many-to-One (*:1),Single,Active
+gold_district_yearly_trends,sale_year,dim_year,sale_year,264225,0,PASS,Many-to-One (*:1),Single,Active
+gold_repeat_sales_summary,sale_year,dim_year,sale_year,13319,0,PASS,Many-to-One (*:1),Single,Active
+gold_anomaly_summary,sale_year,dim_year,sale_year,64,0,PASS,Many-to-One (*:1),Single,Active
+gold_district_yearly_trends,postcode_district,dim_geography,postcode_district,264225,0,PASS,Many-to-One (*:1),Single,Active
+gold_district_fair_price_benchmarks,postcode_district,dim_geography,postcode_district,8112,0,PASS,Many-to-One (*:1),Single,Active
+gold_sector_fair_price_benchmarks,postcode_district,dim_geography,postcode_district,25640,0,PASS,Many-to-One (*:1),Single,Active
+gold_flip_hotspots_2020_2026,postcode_district,dim_geography,postcode_district,2176,0,PASS,Many-to-One (*:1),Single,Active
+gold_ml_investor_clusters,postcode_district,dim_geography,postcode_district,2122,0,PASS,Many-to-One (*:1),Single,Active
+gold_ml_deal_scanner_2026,postcode_district,dim_geography,postcode_district,337037,0,PASS,Many-to-One (*:1),Single,Active
+gold_district_yearly_trends,property_type,dim_property_type,property_type,264225,0,PASS,Many-to-One (*:1),Single,Active
+gold_district_fair_price_benchmarks,property_type,dim_property_type,property_type,8112,0,PASS,Many-to-One (*:1),Single,Active
+gold_sector_fair_price_benchmarks,property_type,dim_property_type,property_type,25640,0,PASS,Many-to-One (*:1),Single,Active
+gold_repeat_sales_summary,property_type,dim_property_type,property_type,13319,0,PASS,Many-to-One (*:1),Single,Active
+gold_ml_deal_scanner_2026,property_type,dim_property_type,property_type,337037,0,PASS,Many-to-One (*:1),Single,Active
+gold_epc_green_premium,epc_rating,dim_epc_band,epc_rating,7,0,PASS,Many-to-One (*:1),Single,Active
+gold_ml_epc_shap_premium,epc_rating,dim_epc_band,epc_rating,7,0,PASS,Many-to-One (*:1),Single,Active
+gold_ml_deal_scanner_2026,epc_rating,dim_epc_band,epc_rating,337037,0,PASS,Many-to-One (*:1),Single,Active
+gold_ml_investor_clusters,cluster_id,dim_cluster_persona,cluster_id,2122,0,PASS,Many-to-One (*:1),Single,Active
+gold_ml_cluster_profiles,cluster_id,dim_cluster_persona,cluster_id,5,0,PASS,Many-to-One (*:1),Single,Active
+gold_ml_city_forecasts_12m,region_code,dim_forecast_region,region_code,576,0,PASS,Many-to-One (*:1),Single,Active

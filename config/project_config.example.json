@@ -1,0 +1,99 @@
+{
+  "project_name": "uk-housing-intelligence",
+  "project_root": "./data_lake",
+  "drive_folders": {
+    "notebooks": "./data_lake/00_notebooks",
+    "bronze_external": "./data_lake/01_bronze_external",
+    "silver_parquet": "./data_lake/02_silver_parquet",
+    "gold_marts": "./data_lake/03_gold_marts",
+    "models": "./data_lake/04_models",
+    "deliverables": "./data_lake/05_deliverables",
+    "config": "./data_lake/config"
+  },
+  "temp_folders": {
+    "raw_downloads": "./tmp/raw_downloads",
+    "duckdb_spill": "./tmp/duckdb_spill"
+  },
+  "duckdb_settings": {
+    "memory_limit": "8GB",
+    "temp_directory": "./tmp/duckdb_spill",
+    "preserve_insertion_order": false
+  },
+  "data_sources": {
+    "hm_land_registry_complete_csv": "http://prod.publicdata.landregistry.gov.uk.s3-website-eu-west-1.amazonaws.com/pp-complete.csv",
+    "ons_cpih_series": "L522 (MM23 Consumer Price Inflation)",
+    "boe_bank_rate": "Bank of England Official Bank Rate Historical Series",
+    "uk_epc_portal": "https://epc.opendatacommunities.org/"
+  },
+  "silver_tables": {
+    "ppd_clean": "./data_lake/02_silver_parquet/ppd_clean",
+    "ppd_quarantine": "./data_lake/02_silver_parquet/ppd_quarantine.parquet",
+    "dim_cpih_monthly": "./data_lake/02_silver_parquet/dim_cpih_monthly.parquet",
+    "dim_bank_rate_daily": "./data_lake/02_silver_parquet/dim_bank_rate_daily.parquet",
+    "dim_macro_daily": "./data_lake/02_silver_parquet/dim_macro_daily.parquet",
+    "silver_epc_clean": "./data_lake/02_silver_parquet/silver_epc_clean.parquet",
+    "silver_ppd_epc_bridge": "./data_lake/02_silver_parquet/silver_ppd_epc_bridge.parquet"
+  },
+  "bronze_external_files": {
+    "ons_cpih_raw": "./data_lake/01_bronze_external/ons_cpih_l522_raw.csv",
+    "boe_bank_rate_raw": "./data_lake/01_bronze_external/boe_bank_rate_raw.csv",
+    "uk_hpi_raw": "./data_lake/01_bronze_external/uk_hpi_full_raw.csv",
+    "shocks_calendar_csv": "./data_lake/01_bronze_external/uk_housing_shocks_calendar.csv"
+  },
+  "macro_base_year_month": "2026-10",
+  "gold_tables": {
+    "gold_anomaly_flags": "./data_lake/03_gold_marts/gold_anomaly_flags.parquet",
+    "gold_anomaly_summary": "./data_lake/03_gold_marts/gold_anomaly_summary.parquet",
+    "gold_district_fair_price_benchmarks": "./data_lake/03_gold_marts/gold_district_fair_price_benchmarks.parquet",
+    "gold_district_investor_features": "./data_lake/03_gold_marts/gold_district_investor_features.parquet",
+    "gold_district_yearly_trends": "./data_lake/03_gold_marts/gold_district_yearly_trends.parquet",
+    "gold_epc_green_premium": "./data_lake/03_gold_marts/gold_epc_green_premium.parquet",
+    "gold_flip_hotspots_2020_2026": "./data_lake/03_gold_marts/gold_flip_hotspots_2020_2026.parquet",
+    "gold_ml_city_forecasts_12m": "./data_lake/03_gold_marts/gold_ml_city_forecasts_12m.parquet",
+    "gold_ml_cluster_profiles": "./data_lake/03_gold_marts/gold_ml_cluster_profiles.parquet",
+    "gold_ml_deal_scanner_2026": "./data_lake/03_gold_marts/gold_ml_deal_scanner_2026.parquet",
+    "gold_ml_epc_shap_premium": "./data_lake/03_gold_marts/gold_ml_epc_shap_premium.parquet",
+    "gold_ml_investor_clusters": "./data_lake/03_gold_marts/gold_ml_investor_clusters.parquet",
+    "gold_ml_shap_importance": "./data_lake/03_gold_marts/gold_ml_shap_importance.parquet",
+    "gold_monthly_macro_shocks": "./data_lake/03_gold_marts/gold_monthly_macro_shocks.parquet",
+    "gold_repeat_sales_summary": "./data_lake/03_gold_marts/gold_repeat_sales_summary.parquet",
+    "gold_sector_fair_price_benchmarks": "./data_lake/03_gold_marts/gold_sector_fair_price_benchmarks.parquet",
+    "gold_ukhpi_validation": "./data_lake/03_gold_marts/gold_ukhpi_validation.parquet",
+    "gold_yearly_macro_trends": "./data_lake/03_gold_marts/gold_yearly_macro_trends.parquet"
+  },
+  "models": {
+    "lgbm_fair_price_v1": "./data_lake/04_models/lgbm_fair_price_v1.txt",
+    "lgbm_fair_price_meta": "./data_lake/04_models/lgbm_fair_price_meta.json"
+  },
+  "bi_package": {
+    "root": "./data_lake/06_bi_package",
+    "dimensions_dir": "./data_lake/06_bi_package/dimensions",
+    "facts_dir": "./data_lake/06_bi_package/facts",
+    "theme_json": "./data_lake/06_bi_package/powerbi_theme.json",
+    "dax_measures": "./data_lake/06_bi_package/dax_measures.dax",
+    "relationships_csv": "./data_lake/06_bi_package/star_schema_relationships.csv",
+    "load_guide_md": "./data_lake/06_bi_package/powerbi_load_guide.md",
+    "zip_bundle": "./data_lake/05_deliverables/uk_housing_powerbi_package.zip",
+    "dimension_count": 7,
+    "fact_count": 16,
+    "verified_relationships": 25
+  },
+  "excel_deliverable": {
+    "workbook_path": "./data_lake/05_deliverables/UK_Housing_Valuation_Tool_2026.xlsx",
+    "size_mb": 1.95,
+    "tabs": [
+      "01_Fair_Price_Calculator",
+      "02_Forecast_Simulator",
+      "03_Investor_Screener",
+      "04_2026_Value_Deals_Top500",
+      "05_ML_Audit_EPC_SHAP",
+      "99_Lookup_Tables"
+    ],
+    "formula_count": 141
+  },
+  "phase7_status": {
+    "status": "COMPLETE",
+    "completed_utc": "2026-12-24T16:08:54Z",
+    "boe_bank_rate_anchor_pct": 4.0
+  }
+}

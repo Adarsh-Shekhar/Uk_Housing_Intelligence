@@ -1,0 +1,73 @@
+{
+  "name": "UK Housing Intelligence Executive Theme",
+  "dataColors": [
+    "#1F4E79",
+    "#2E8B57",
+    "#D95F02",
+    "#7570B3",
+    "#E7298A",
+    "#C0392B",
+    "#16A085",
+    "#5D6D7E"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B2631",
+  "tableAccent": "#1F4E79",
+  "good": "#2E8B57",
+  "neutral": "#D95F02",
+  "bad": "#C0392B",
+  "textClasses": {
+    "callout": {
+      "fontSize": 26,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1F4E79"
+    },
+    "title": {
+      "fontSize": 13,
+      "fontFace": "Segoe UI Bold",
+      "color": "#1B2631"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#2C3E50"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#4A5568"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            },
+            "radius": 6
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": true
+          }
+        ]
+      }
+    }
+  }
+}

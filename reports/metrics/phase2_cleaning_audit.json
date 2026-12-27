@@ -1,0 +1,37 @@
+[
+  {
+    "Metric":"Total Rows Processed",
+    "Before (Raw CSV)":"31,791,593",
+    "After (Silver Parquet)":"31,781,796"
+  },
+  {
+    "Metric":"Quarantined Rows (<\u00a31k)",
+    "Before (Raw CSV)":"Mixed in raw file",
+    "After (Silver Parquet)":"9,797 (isolated)"
+  },
+  {
+    "Metric":"Row Reconciliation Diff",
+    "Before (Raw CSV)":"N\/A",
+    "After (Silver Parquet)":"0 (exact 100% match)"
+  },
+  {
+    "Metric":"Valid UK Postcodes",
+    "Before (Raw CSV)":"31,739,771 (822 malformed)",
+    "After (Silver Parquet)":"31,732,002"
+  },
+  {
+    "Metric":"Registration-Lag Flagged",
+    "Before (Raw CSV)":"Unflagged (fake drop)",
+    "After (Silver Parquet)":"116,358 (Aug-Oct 2026)"
+  },
+  {
+    "Metric":"Storage Size & Format",
+    "Before (Raw CSV)":"5.18 GB CSV",
+    "After (Silver Parquet)":"1641.9 MB ZSTD Parquet (69.0% smaller)"
+  },
+  {
+    "Metric":"31.79M-Row Scan Benchmark",
+    "Before (Raw CSV)":"78.7s CSV \/ Crashes Excel",
+    "After (Silver Parquet)":"4.26s in DuckDB"
+  }
+]

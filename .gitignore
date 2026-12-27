@@ -1,0 +1,29 @@
+# Large Data Lake & Binary Artifacts (Hosted via GitHub Releases or Rebuilt from Public Sources)
+*.parquet
+*.pbix
+*.zip
+01_raw/
+02_silver/
+03_gold_marts/
+04_models/
+data_lake/
+_release_v1.0.0/
+tmp/
+
+# Local Configs & Internal Agent Prompts
+config/project_config.json
+config/project_config_raw.json
+instruction.md
+gold_excel_fair_price_lookup.csv
+
+# Python / Jupyter / OS Junk
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.tmp
+~$*.xlsx
+Thumbs.db
+.DS_Store

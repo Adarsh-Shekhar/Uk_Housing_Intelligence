@@ -1,0 +1,8 @@
+Metric,Before (Raw CSV),After (Silver Parquet)
+Total Rows Processed,"31,791,593","31,781,796"
+Quarantined Rows (<£1k),Mixed in raw file,"9,797 (isolated)"
+Row Reconciliation Diff,N/A,0 (exact 100% match)
+Valid UK Postcodes,"31,739,771 (822 malformed)","31,732,002"
+Registration-Lag Flagged,Unflagged (fake drop),"116,358 (Aug-Oct 2026)"
+Storage Size & Format,5.18 GB CSV,1641.9 MB ZSTD Parquet (69.0% smaller)
+31.79M-Row Scan Benchmark,78.7s CSV / Crashes Excel,4.26s in DuckDB

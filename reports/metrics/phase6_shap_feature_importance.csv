@@ -1,0 +1,24 @@
+importance_rank,feature_name,feature_label,mean_abs_shap_log,avg_abs_price_impact_pct,share_of_importance_pct
+1,prior_12m_ln_ppsqm,Local Sector Prior £/m² (12M),0.24726,28.05,33.21
+2,total_floor_area,Total Floor Area (m²),0.1605,17.41,21.56
+3,prior_12m_dist_ln_ppsqm,District Prior £/m² (12M),0.07994,8.32,10.74
+4,property_type_code,Property Type (D/S/T/F),0.03822,3.9,5.13
+5,log_floor_area,Log Floor Area (m²),0.03737,3.81,5.02
+6,is_freehold,Freehold vs Leasehold,0.03021,3.07,4.06
+7,build_era_code,Construction Age Era,0.02795,2.83,3.75
+8,habitable_rooms_clean,Habitable Rooms,0.02341,2.37,3.14
+9,postcode_area_code,Postcode Area,0.01802,1.82,2.42
+10,bank_rate_3m_lag,BoE Bank Rate (3M Lag),0.01298,1.31,1.74
+11,prior_12m_area_ln_ppsqm,Postcode Area Prior £/m² (12M),0.01095,1.1,1.47
+12,bank_rate_6m_lag,BoE Bank Rate (6M Lag),0.00981,0.99,1.32
+13,epc_age_years,EPC Certificate Age (Yrs),0.00861,0.86,1.16
+14,epc_score,EPC Efficiency Score (1-100),0.00779,0.78,1.05
+15,time_trend_idx,Market Time Trend,0.0069,0.69,0.93
+16,is_new_build_int,New Build Status,0.00515,0.52,0.69
+17,real_bank_rate,Real Interest Rate,0.00467,0.47,0.63
+18,sqm_per_room,Floor Area per Room (m²),0.004,0.4,0.54
+19,sale_month_sin,Seasonality (Sin),0.00384,0.38,0.52
+20,log_dist_prior_liquidity,District Market Liquidity,0.00355,0.36,0.48
+21,epc_rating_ord,EPC Rating Band (A-G),0.00182,0.18,0.24
+22,is_tax_rush_int,SDLT Tax-Rush Window,0.00091,0.09,0.12
+23,sale_month_cos,Seasonality (Cos),0.00058,0.06,0.08
